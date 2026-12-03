@@ -1,0 +1,50 @@
+# Profil Anda untuk JobRadar — ubah sesuai kemampuan & target Anda sendiri.
+# Semua nilai cuma kata kunci untuk mencocokkan, tidak ada salahnya kalau diedit.
+
+[nama]
+nama = "Raihan"
+jurusan = "SMK Teknik Mesin"
+target = "magang / kerja remote entry-level"
+
+# Posisi / bidang yang Anda incar (masa besar kalau cocok)
+role = [
+    "mechanical",
+    "mekanik",
+    "maintenance",
+    "teknisi",
+    "manufacturing",
+    "produksi",
+    "cnc",
+    "cad",
+    "intern",
+    "magang",
+    "engineering",
+    "technician",
+]
+
+# Kemampuan yang Anda punya (makin cocok, skor makin tinggi)
+skill = [
+    "python",
+    "autocad",
+    "sensor",
+    "arduino",
+    "esp32",
+    "iOT",
+    "mesin",
+    "vibrasi",
+    "bengkel",
+    "las",
+    "perawatan",
+]
+
+# Hal yang justru bikin lowongan TIDAK cocok (skor dipotong)
+hindari = [
+    "senior",
+    "manager",
+    "lead",
+    "5 tahun pengalaman",
+    "3 tahun pengalaman",
+]
+
+# Hanya ingin yang remote?
+hanya_remote = false
