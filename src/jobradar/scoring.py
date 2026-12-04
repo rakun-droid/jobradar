@@ -36,8 +36,24 @@ def load_profile(path: str | Path | None = None) -> dict[str, Any]:
 
 
 def _hits(text: str, keywords: list[str]) -> list[str]:
+    """Cari kata kunci dengan BATAS KATA, bukan substring.
+
+    Dulu dipakai `k in text` (substring) dan itu menghasilkan kecocokan palsu
+    yang meyakinkan: "las" cocok dengan "class", "intern" cocok dengan
+    "internal", "cnc" cocok dengan "cncxxx". Untuk lowongan kerja, skor yang
+    terlalu percaya diri sama bahayanya dengan skor yang terlalu rendah — jadi
+    dicari per kata utuh.
+    """
     low = text.lower()
-    return [k for k in keywords if k.lower() in low]
+    out = []
+    for k in keywords:
+        kl = k.lower().strip()
+        if not kl:
+            continue
+        # kata utuh: boleh diapit spasi/tanda baca, tidak boleh huruf/angka
+        if re.search(rf"(?<![a-z0-9]){re.escape(kl)}(?![a-z0-9])", low):
+            out.append(k)
+    return out
 
 
 def fit_score(job: Job, profile: dict[str, Any]) -> tuple[int, list[str]]:

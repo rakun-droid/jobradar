@@ -19,7 +19,12 @@ def _ec(label: str) -> str:
     return {"AMAN": BAR_SAFE, "WASPADA": BAR_WARN, "BERBAHAYA": BAR_BAD}[label]
 
 
-def console_report(rows: list[tuple[Job, Verdict, int, list[str]]], title: str = "HASIL PENCARIAN") -> str:
+def console_report(
+    rows: list[tuple[Job, Verdict, int, list[str]]],
+    title: str = "HASIL PENCARIAN",
+    gap: dict | None = None,
+    max_gap: int = 6,
+) -> str:
     """Bangun tabel teks untuk terminal."""
     lines: list[str] = []
     lines.append("=" * 78)
@@ -44,6 +49,19 @@ def console_report(rows: list[tuple[Job, Verdict, int, list[str]]], title: str =
                      f"{(str(job.days_old()) + ' hari') if job.days_old() is not None else '?'}")
         lines.append(f"    KEAHILAN  : {verdict.label:<9} ({verdict.score}/100)   "
                      f"COCOK: {fit}/100")
+        if gap:
+            kunci = (job.title, job.source)
+            g = gap.get(kunci)
+            if g is not None:
+                lines.append(f"    COCOK SKILL : {g.persen_cocok}% ({g.tingkat_kekurangan})")
+                if g.punya:
+                    lines.append(f"       sudah punya : {', '.join(g.punya[:max_gap])}")
+                if g.didukung:
+                    lines.append(f"       didukung    : {', '.join(g.didukung[:max_gap])}")
+                if g.kurang_wajib:
+                    lines.append(f"       KURANG      : {', '.join(g.kurang_wajib[:max_gap])}")
+                if g.kurang_tambah:
+                    lines.append(f"       kurang (tmbh): {', '.join(g.kurang_tambah[:max_gap])}")
         if verdict.penalties():
             lines.append("    🚩 alasan ditolak / bahaya:")
             for f in verdict.penalties():
