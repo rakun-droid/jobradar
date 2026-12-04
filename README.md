@@ -9,6 +9,37 @@ Tanpa dependency eksternal — cukup **Python 3.11+** (memakai standard library 
 
 ---
 
+
+## Logika "apa yang kurang dari kamu" (diporting dari repo 86k bintang)
+
+Modul `kosakata.py` dan `kesenjangan.py` diambil dari
+**[career-ops-hq/career-ops](https://github.com/career-ops-hq/career-ops)**
+(MIT © Santiago Fernández de Valderrama) — khususnya `skill-extract.mjs` dan
+`jd-skill-gap.mjs` yang di sana dirancang **zero-LLM** (aturan saja, tanpa API
+key), jadi cocok untuk komputer sekolah.
+
+Yang dipelajari dari sana dan **dijaga** di sini:
+
+1. **Tidak ada alias "payung"** — kata mereka: *"cloud must never count as
+   knowing AWS/GCP/Azure"*. Padanan Indonesianya: "mesin" tidak otomatis
+   berarti CNC/bubut/bearing, dan "mekanik" tidak sama dengan "teknisi".
+   Menyamakannya akan membuat alat bilang kamu sudah punya sesuatu yang belum
+   kamu punya — itu lebih bahaya daripada diam.
+2. **Ejaan berbeda harus dikenali** ("HuggingFace" = "Hugging Face", "las" =
+   "welding", "perawatan" = "perawatan mesin").
+3. **Kode yang menabrak kata sehari-hari dibuang** (mereka membuang `CSM`
+   karena di iklan lebih sering berarti Customer Success Manager; di sini
+   "mesin", "teknik", "mekanik" tidak dihitung kemampuan).
+4. **Alat hanya melaporkan, tidak pernah mengklaim** — tidak ada kemampuan yang
+   otomatis "ditambahkan" ke profil.
+
+Yang TIDAK bisa diambil: bagian AI-nya (menyusun CV, surat lamaran, persiapan
+wawancara) butuh API key berbayar + Claude Code/Gemini CLI, dan kosakata aslinya
+fokus teknis (JavaScript/React/Kubernetes). Jadi di sini kosakata diperluas ke
+**teknik mesin / bengkel / Indonesia**, plus aturan batas-kata untuk pencocokan
+kata kunci.
+
+
 ## Kenapa alat ini ada
 
 Di internet, khususnya Indonesia, lowongan palsu bertebaran:
@@ -117,3 +148,11 @@ data sedang dicari — dan itu posisi yang jauh lebih aman daripada pilih salah 
 ## Lisensi
 
 MIT.
+
+## Opsi baru
+
+```
+search ... --gap --limit-gap 6   # tampilkan "apa yang kurang dari kamu"
+check "teks lowongan" --gap     # periksa satu lowongan + kekurangannya
+kosakata --cari laser           # daftar kemampuan yang dikenali
+```

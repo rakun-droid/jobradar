@@ -1,50 +1,55 @@
 # Profil Anda untuk JobRadar — ubah sesuai kemampuan & target Anda sendiri.
-# Semua nilai cuma kata kunci untuk mencocokkan, tidak ada salahnya kalau diedit.
+#
+# PENTING: hanya tulis yang BENAR-BENAR Anda bisa. Alat memakai daftar ini
+# untuk menjawab "apa yang kurang dari kamu" — kalau dibesar-besarkan,
+# yang dirugikan adalah Anda sendiri (ditolak di wawancara).
 
-[nama]
-nama = "Raihan"
-jurusan = "SMK Teknik Mesin"
-target = "magang / kerja remote entry-level"
+# Catatan: daftar (array) harus ditulis SEBELUM header [seksi] apa pun,
+# kalau tidak TOML menganggapnya bagian dari seksi tersebut.
 
-# Posisi / bidang yang Anda incar (masa besar kalau cocok)
+# Posisi / bidang yang Anda incar
 role = [
-    "mechanical",
-    "mekanik",
-    "maintenance",
-    "teknisi",
-    "manufacturing",
-    "produksi",
-    "cnc",
-    "cad",
-    "intern",
-    "magang",
-    "engineering",
-    "technician",
+    "magang", "internship", "intern", "entry level", "junior",
+    "fresh graduate", "freshgraduate", "pkl", "prakerin",
+    "teknisi mesin", "operator mesin", "mekanik", "maintenance",
+    "produksi", "manufacturing", "cnc", "bengkel",
+    "engineering", "teknisi",
 ]
 
-# Kemampuan yang Anda punya (makin cocok, skor makin tinggi)
+# Kemampuan yang Anda punya — ejaan ikut dibaca. Yang dikenali alat:
+#   AutoCAD, SolidWorks, CNC turning, bubut, milling, CNC, las/pengelasan,
+#   bengkel, perakitan, fabricasi, kalibrasi, perawatan mesin, PLC,
+#   hidrolik, pneumatik, bearing, gearbox, kopling, gambar teknik,
+#   toleransi, metrologi, 5S, kaizen, ISO 9001, OEE, K3, Arduino, ESP32,
+#   Raspberry Pi, sensor getaran, MQTT, Modbus, I2C, Python, SQL, Git ...
+# (daftar lengkap: python -m jobradar kosakata)
 skill = [
-    "python",
-    "autocad",
-    "sensor",
-    "arduino",
-    "esp32",
-    "iOT",
-    "mesin",
-    "vibrasi",
-    "bengkel",
-    "las",
-    "perawatan",
+    # --- teknik mesin (kerja praktik di bengkel sekolah) ---
+    "bengkel", "gambar teknik", "perakitan", "kalibrasi",
+    "perawatan mesin", "las", "bearing", "hidrolik",
+    "5S", "K3",
+    # --- komputer / AI (eksperimen sendiri) ---
+    "Python", "Arduino", "ESP32", "sensor getaran", "SQL", "Git",
+    "AutoCAD",
 ]
 
 # Hal yang justru bikin lowongan TIDAK cocok (skor dipotong)
 hindari = [
-    "senior",
-    "manager",
-    "lead",
-    "5 tahun pengalaman",
-    "3 tahun pengalaman",
+    "senior", "manager", "lead", "head of", "direktur",
+    "5 tahun pengalaman", "10 tahun pengalaman",
+    "sarjana", "s1", "master",
 ]
 
 # Hanya ingin yang remote?
 hanya_remote = false
+
+[nama]
+nama = "Raihan"
+jurusan = "SMK Teknik Mesin"
+target = "magang / kerja entry-level (teknik mesin)"
+
+# Tahun pengalaman yang masih realistis untuk Anda. Lowongan yang minta
+# lebih dari ini ditandai "di luar jangkauan" — bukan otomatis ditolak,
+# cuma diberi tanda supaya Anda tidak buang waktu.
+[pengalaman]
+maksimal_tahun = 2

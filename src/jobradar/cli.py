@@ -7,6 +7,7 @@ import sys
 from typing import Iterable
 
 from . import __version__, legitimacy, scoring
+from .scoring import load_profile
 from .report import console_report, markdown_report
 from .sources import SOURCES, get_source
 
@@ -34,6 +35,16 @@ def build_parser() -> argparse.ArgumentParser:
 
     c = sub.add_parser("check", help="periksa satu lowongan dari teks (uji aturan)")
     c.add_argument("teks", nargs="+", help="teks deskripsi lowongan yang mau diperiksa")
+    c.add_argument("--gap", action="store_true",
+                   help="tampilkan kemampuan yang kurang dari profilmu")
+
+    k = sub.add_parser("kosakata", help="daftar kemampuan yang dikenali alat")
+    k.add_argument("--cari", help="saring kata ini")
+
+    s.add_argument("--gap", action="store_true",
+                   help="tampilkan kemampuan yang kurang dari profilmu (per lowongan)")
+    s.add_argument("--limit-gap", type=int, default=6,
+                   help="berapa kemampuan kurang yang ditampilkan (default 6)")
 
     d = sub.add_parser("sources", help="daftar sumber data")
     d.add_argument("--ping", action="store_true", help="cek tiap sumber hidup/mati")
@@ -74,13 +85,40 @@ def main(argv: list[str] | None = None) -> int:
                 print(f"  · {n}")
         return 0
 
+    if args.cmd == "kosakata":
+        from .kosakata import SKILL_TOKENS, kosakata_teks
+
+        kata = kosakata_teks()
+        if args.cari:
+            q = args.cari.lower()
+            kata = [k for k in kata if q in k.lower()]
+        print(f"Kemampuan yang dikenali alat ({len(kata)} token):")
+        print("(dari career-ops-hq/career-ops, MIT + tambahan teknik mesin)\n")
+        kolom = 4
+        for i in range(0, len(kata), kolom):
+            print("   " + "  ".join(f"{k[:20]:<22}" for k in kata[i:i + kolom]))
+        print(f"\nTotal token: {len(SKILL_TOKENS)}")
+        return 0
+
     if args.cmd == "check":
+        from .kesenjangan import catatan_honest
         from .models import Job
 
         job = Job(source="manual", title="Lowongan diperiksa", company="?", url="", description=" ".join(args.teks))
         v = legitimacy.analyze(job)
         fit, notes = scoring.fit_score(job, profile)
-        print(console_report([(job, v, fit, notes)], title="PEMERIKSAAN LOWONGAN"))
+        gap_map = {}
+        if args.gap:
+            from .kesenjangan import bandingkan
+
+            gap_map[(job.title, job.source)] = bandingkan(job.text(), profile)
+        print(console_report([(job, v, fit, notes)], title="PEMERIKSAAN LOWONGAN",
+                             gap=gap_map or None))
+        if gap_map:
+            g = next(iter(gap_map.values()))
+            print()
+            for c in catatan_honest(g):
+                print(f"• {c}")
         return 0 if v.is_safe else 2
 
     # ---- search ----
@@ -99,7 +137,16 @@ def main(argv: list[str] | None = None) -> int:
     # urutkan: aman dulu, lalu yang paling cocok
     rows.sort(key=lambda r: (r[1].score >= args.min_aman, r[2], r[1].score), reverse=True)
 
-    print(console_report(rows, title=f"HASIL: {args.query or 'semua lowongan'}"))
+    gap_map = {}
+    if getattr(args, "gap", False):
+        from .kesenjangan import bandingkan
+
+        profile = load_profile(getattr(args, "profile", None))
+        for job, verdict, fit, notes in rows:
+            gap_map[(job.title, job.source)] = bandingkan(job.text(), profile)
+
+    print(console_report(rows, title=f"HASIL: {args.query or 'semua lowongan'}",
+                         gap=gap_map or None, max_gap=getattr(args, "limit_gap", 6)))
 
     if args.md:
         with open(args.md, "w", encoding="utf-8") as fh:
